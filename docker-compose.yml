@@ -1,0 +1,15 @@
+services:
+  cms-db:
+    image: postgres:16
+    container_name: cms-svc-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: cms
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - cms-data:/var/lib/postgresql/data
+
+volumes:
+  cms-data:
